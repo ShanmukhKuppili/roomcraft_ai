@@ -1,0 +1,61 @@
+name: roomcraft_ai
+description: "AI-powered AR room design and furniture placement app."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management
+  flutter_riverpod: ^2.6.1
+
+  # Navigation
+  go_router: ^14.8.1
+
+  # Networking
+  http: ^1.4.0
+
+  # Image Picker
+  image_picker: ^1.1.2
+
+  # AR
+  ar_flutter_plugin:
+    git:
+      url: https://github.com/CariusLars/ar_flutter_plugin.git
+      ref: main
+
+  # Math utilities for AR transforms
+  vector_math: ^2.1.4
+
+  # UI Utilities
+  flutter_colorpicker: ^1.1.0
+  cached_network_image: ^3.4.1
+  shimmer: ^3.0.0
+  before_after: ^3.0.0
+
+  # Permissions
+  permission_handler: ^10.4.5
+  model_viewer_plus: ^1.10.0
+  path_provider: ^2.1.5
+
+# Overrides required because ar_flutter_plugin pins permission_handler ^10.x,
+# but permission_handler_android 10.3.6 uses the removed V1 embedding.
+dependency_overrides:
+  permission_handler_android: ^13.0.1
+  permission_handler_platform_interface: ^4.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/models/
